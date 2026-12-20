@@ -59,6 +59,9 @@ swiftPackages.stdenv.mkDerivation {
       -target arm64-apple-macos26.0 \
       -sdk "$sdk" \
       -module-name XDRBoostWidget \
+      -Xlinker -e -Xlinker _NSExtensionMain \
+      -Xlinker -rpath -Xlinker @executable_path/../Frameworks \
+      -Xlinker -rpath -Xlinker @executable_path/../../../../Frameworks \
       -o XDRBoostWidget \
       Sources/Shared/XDRIPC.swift \
       Sources/Widget/XDRBoostIntents.swift \
