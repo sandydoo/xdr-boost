@@ -1,0 +1,462 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		211653888FEA21C1016C6F35 /* XDRBoostIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24244E6F151DDACCF9D65344 /* XDRBoostIntents.swift */; };
+		224A0DF5A0D6ECBC8B45372F /* XDRBoostWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = F952793FCB971781A484AC6B /* XDRBoostWidgetBundle.swift */; };
+		283FC8F97FF914E611FCA110 /* XDRController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A50F1FCE44BB34CDCF4A8B1E /* XDRController.swift */; };
+		2BF9323FA8798C59A9E7404B /* XDRBoostControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87D80B12D23054D6FA8B7841 /* XDRBoostControls.swift */; };
+		2DC7D5068218965C45DC4295 /* XDRIPC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33455EF920D87DD71880C905 /* XDRIPC.swift */; };
+		3000735CEA5BF224B994BAE6 /* XDRBoostApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08575F1666509FC0C37DD246 /* XDRBoostApp.swift */; };
+		3B211878E36FE256302B678D /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E5187328A05DD18F5520374 /* SettingsView.swift */; };
+		5215CE73660187CEC81D037E /* XDRBoostWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 3012A7D832FA5956B555F425 /* XDRBoostWidget.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		73F403292624E2DE6B321C0C /* XDRBoostSliderWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03E3E053605CCD172F3C8FE8 /* XDRBoostSliderWidget.swift */; };
+		FDDB10CD321B3AFD34C02673 /* XDRIPC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33455EF920D87DD71880C905 /* XDRIPC.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		F6A4DD337E7C180DADA70C77 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 57ED8976A939C8EC6924222D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3EEE38F26E0D07338611D173;
+			remoteInfo = XDRBoostWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		24CBBB1AA843F6BBC2675D70 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				5215CE73660187CEC81D037E /* XDRBoostWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		03E3E053605CCD172F3C8FE8 /* XDRBoostSliderWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XDRBoostSliderWidget.swift; sourceTree = "<group>"; };
+		08575F1666509FC0C37DD246 /* XDRBoostApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XDRBoostApp.swift; sourceTree = "<group>"; };
+		24244E6F151DDACCF9D65344 /* XDRBoostIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XDRBoostIntents.swift; sourceTree = "<group>"; };
+		3012A7D832FA5956B555F425 /* XDRBoostWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = XDRBoostWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		33455EF920D87DD71880C905 /* XDRIPC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XDRIPC.swift; sourceTree = "<group>"; };
+		5E5187328A05DD18F5520374 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		87D80B12D23054D6FA8B7841 /* XDRBoostControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XDRBoostControls.swift; sourceTree = "<group>"; };
+		A50F1FCE44BB34CDCF4A8B1E /* XDRController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XDRController.swift; sourceTree = "<group>"; };
+		C35DD7B5898FF6255C8238DF /* XDRBoost.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = XDRBoost.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F952793FCB971781A484AC6B /* XDRBoostWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XDRBoostWidgetBundle.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1AADA35B8180F6ABBF403223 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				33455EF920D87DD71880C905 /* XDRIPC.swift */,
+			);
+			name = Shared;
+			path = Sources/Shared;
+			sourceTree = "<group>";
+		};
+		25092714D8F9AAA973D8E113 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				5E5187328A05DD18F5520374 /* SettingsView.swift */,
+				08575F1666509FC0C37DD246 /* XDRBoostApp.swift */,
+				A50F1FCE44BB34CDCF4A8B1E /* XDRController.swift */,
+			);
+			name = App;
+			path = Sources/App;
+			sourceTree = "<group>";
+		};
+		67BC304EB7D04F00D84B27E9 = {
+			isa = PBXGroup;
+			children = (
+				25092714D8F9AAA973D8E113 /* App */,
+				1AADA35B8180F6ABBF403223 /* Shared */,
+				C269EE782F76D6429799E39A /* Widget */,
+				F4FDDD3A72D9BB66797567C6 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C269EE782F76D6429799E39A /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				87D80B12D23054D6FA8B7841 /* XDRBoostControls.swift */,
+				24244E6F151DDACCF9D65344 /* XDRBoostIntents.swift */,
+				03E3E053605CCD172F3C8FE8 /* XDRBoostSliderWidget.swift */,
+				F952793FCB971781A484AC6B /* XDRBoostWidgetBundle.swift */,
+			);
+			name = Widget;
+			path = Sources/Widget;
+			sourceTree = "<group>";
+		};
+		F4FDDD3A72D9BB66797567C6 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C35DD7B5898FF6255C8238DF /* XDRBoost.app */,
+				3012A7D832FA5956B555F425 /* XDRBoostWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3EEE38F26E0D07338611D173 /* XDRBoostWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E969FFE5C289CBF8C1CA3FE6 /* Build configuration list for PBXNativeTarget "XDRBoostWidget" */;
+			buildPhases = (
+				D674FBD4BA41D063ED59446E /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = XDRBoostWidget;
+			packageProductDependencies = (
+			);
+			productName = XDRBoostWidget;
+			productReference = 3012A7D832FA5956B555F425 /* XDRBoostWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		B4FE0343110DDF51FE713DE4 /* XDRBoost */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A95EFA99F6DFBC71FFC5259C /* Build configuration list for PBXNativeTarget "XDRBoost" */;
+			buildPhases = (
+				6AC95B9F456A8BC34E18E739 /* Sources */,
+				24CBBB1AA843F6BBC2675D70 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				149050F9A1B7A093738F1F6E /* PBXTargetDependency */,
+			);
+			name = XDRBoost;
+			packageProductDependencies = (
+			);
+			productName = XDRBoost;
+			productReference = C35DD7B5898FF6255C8238DF /* XDRBoost.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		57ED8976A939C8EC6924222D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					3EEE38F26E0D07338611D173 = {
+						DevelopmentTeam = G767KSRK6R;
+						ProvisioningStyle = Automatic;
+					};
+					B4FE0343110DDF51FE713DE4 = {
+						DevelopmentTeam = G767KSRK6R;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 33296118611A92A8FB96BE6F /* Build configuration list for PBXProject "XDRBoost" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 67BC304EB7D04F00D84B27E9;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B4FE0343110DDF51FE713DE4 /* XDRBoost */,
+				3EEE38F26E0D07338611D173 /* XDRBoostWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6AC95B9F456A8BC34E18E739 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3B211878E36FE256302B678D /* SettingsView.swift in Sources */,
+				3000735CEA5BF224B994BAE6 /* XDRBoostApp.swift in Sources */,
+				283FC8F97FF914E611FCA110 /* XDRController.swift in Sources */,
+				FDDB10CD321B3AFD34C02673 /* XDRIPC.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D674FBD4BA41D063ED59446E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2BF9323FA8798C59A9E7404B /* XDRBoostControls.swift in Sources */,
+				211653888FEA21C1016C6F35 /* XDRBoostIntents.swift in Sources */,
+				73F403292624E2DE6B321C0C /* XDRBoostSliderWidget.swift in Sources */,
+				224A0DF5A0D6ECBC8B45372F /* XDRBoostWidgetBundle.swift in Sources */,
+				2DC7D5068218965C45DC4295 /* XDRIPC.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		149050F9A1B7A093738F1F6E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3EEE38F26E0D07338611D173 /* XDRBoostWidget */;
+			targetProxy = F6A4DD337E7C180DADA70C77 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		00618650C5F05ADD58B39D98 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Resources/App-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "me.sandydoo.xdr-boost";
+				PRODUCT_NAME = XDRBoost;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		404CA2D4E9ED882639B29D6A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Resources/App-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "me.sandydoo.xdr-boost";
+				PRODUCT_NAME = XDRBoost;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		5D49CC9D5A1B8524684B2CED /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = G767KSRK6R;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		DAF4E5150835BF4284E20D8B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = G767KSRK6R;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		DE8B2CA16847841B19F749EE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Resources/Widget.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Resources/Widget-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "me.sandydoo.xdr-boost.widget";
+				PRODUCT_NAME = XDRBoostWidget;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		F37385D0502B5CE52E434ED4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Resources/Widget.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Resources/Widget-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "me.sandydoo.xdr-boost.widget";
+				PRODUCT_NAME = XDRBoostWidget;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		33296118611A92A8FB96BE6F /* Build configuration list for PBXProject "XDRBoost" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5D49CC9D5A1B8524684B2CED /* Debug */,
+				DAF4E5150835BF4284E20D8B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A95EFA99F6DFBC71FFC5259C /* Build configuration list for PBXNativeTarget "XDRBoost" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				404CA2D4E9ED882639B29D6A /* Debug */,
+				00618650C5F05ADD58B39D98 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E969FFE5C289CBF8C1CA3FE6 /* Build configuration list for PBXNativeTarget "XDRBoostWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DE8B2CA16847841B19F749EE /* Debug */,
+				F37385D0502B5CE52E434ED4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 57ED8976A939C8EC6924222D /* Project object */;
+}
