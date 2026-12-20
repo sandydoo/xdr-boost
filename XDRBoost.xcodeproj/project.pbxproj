@@ -15,6 +15,7 @@
 		3000735CEA5BF224B994BAE6 /* XDRBoostApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08575F1666509FC0C37DD246 /* XDRBoostApp.swift */; };
 		3B211878E36FE256302B678D /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E5187328A05DD18F5520374 /* SettingsView.swift */; };
 		5215CE73660187CEC81D037E /* XDRBoostWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 3012A7D832FA5956B555F425 /* XDRBoostWidget.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		59E2CF4EF79D7F88FFC94E88 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = 6CA318CD23FA6A6396FC6418 /* AppIcon.icns */; };
 		73F403292624E2DE6B321C0C /* XDRBoostSliderWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03E3E053605CCD172F3C8FE8 /* XDRBoostSliderWidget.swift */; };
 		FDDB10CD321B3AFD34C02673 /* XDRIPC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33455EF920D87DD71880C905 /* XDRIPC.swift */; };
 /* End PBXBuildFile section */
@@ -50,6 +51,7 @@
 		3012A7D832FA5956B555F425 /* XDRBoostWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = XDRBoostWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		33455EF920D87DD71880C905 /* XDRIPC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XDRIPC.swift; sourceTree = "<group>"; };
 		5E5187328A05DD18F5520374 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		6CA318CD23FA6A6396FC6418 /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
 		87D80B12D23054D6FA8B7841 /* XDRBoostControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XDRBoostControls.swift; sourceTree = "<group>"; };
 		A50F1FCE44BB34CDCF4A8B1E /* XDRController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XDRController.swift; sourceTree = "<group>"; };
 		C35DD7B5898FF6255C8238DF /* XDRBoost.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = XDRBoost.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -81,10 +83,19 @@
 			isa = PBXGroup;
 			children = (
 				25092714D8F9AAA973D8E113 /* App */,
+				B9BCB3FA6DE01FD048BEDF79 /* Resources */,
 				1AADA35B8180F6ABBF403223 /* Shared */,
 				C269EE782F76D6429799E39A /* Widget */,
 				F4FDDD3A72D9BB66797567C6 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		B9BCB3FA6DE01FD048BEDF79 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				6CA318CD23FA6A6396FC6418 /* AppIcon.icns */,
+			);
+			path = Resources;
 			sourceTree = "<group>";
 		};
 		C269EE782F76D6429799E39A /* Widget */ = {
@@ -133,6 +144,7 @@
 			buildConfigurationList = A95EFA99F6DFBC71FFC5259C /* Build configuration list for PBXNativeTarget "XDRBoost" */;
 			buildPhases = (
 				6AC95B9F456A8BC34E18E739 /* Sources */,
+				44F68E4A01DEDCBB4426F50C /* Resources */,
 				24CBBB1AA843F6BBC2675D70 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
@@ -157,11 +169,11 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					3EEE38F26E0D07338611D173 = {
-						DevelopmentTeam = G767KSRK6R;
+						DevelopmentTeam = 66STEN75KJ;
 						ProvisioningStyle = Automatic;
 					};
 					B4FE0343110DDF51FE713DE4 = {
-						DevelopmentTeam = G767KSRK6R;
+						DevelopmentTeam = 66STEN75KJ;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -185,6 +197,17 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		44F68E4A01DEDCBB4426F50C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				59E2CF4EF79D7F88FFC94E88 /* AppIcon.icns in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		6AC95B9F456A8BC34E18E739 /* Sources */ = {
@@ -293,9 +316,9 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = G767KSRK6R;
+				DEVELOPMENT_TEAM = 66STEN75KJ;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -313,7 +336,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -361,9 +384,9 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = G767KSRK6R;
+				DEVELOPMENT_TEAM = 66STEN75KJ;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -375,7 +398,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

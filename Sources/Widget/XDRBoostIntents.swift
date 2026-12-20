@@ -30,7 +30,7 @@ enum BoostPreset: String, AppEnum, Sendable {
 
     var shortLabel: String {
         switch self {
-        case .lastUsed: return "XDR Boost"
+        case .lastUsed: return "Boost"
         case .subtle: return "1.5x"
         case .normal: return "2.0x"
         case .bright: return "3.0x"
@@ -40,8 +40,8 @@ enum BoostPreset: String, AppEnum, Sendable {
 
     var controlTitle: String {
         switch self {
-        case .lastUsed: return "XDR Boost"
-        default: return "XDR \(shortLabel)"
+        case .lastUsed: return "Boost Brightness"
+        default: return "Boost \(shortLabel)"
         }
     }
 }
@@ -104,28 +104,33 @@ enum SliderLevel: String, AppEnum, CaseIterable, Sendable {
 // MARK: - Control Configuration
 
 struct XDRToggleConfiguration: ControlConfigurationIntent {
-    static let title: LocalizedStringResource = "XDR Boost Toggle"
-    static let description = IntentDescription("Choose which brightness level this toggle controls.")
+    static let title: LocalizedStringResource = "Boost Brightness"
+    static let description = IntentDescription("Choose which brightness level this control toggles.")
 
-    @Parameter(title: "Brightness", default: .normal)
+    @Parameter(title: "Brightness", default: .lastUsed)
     var preset: BoostPreset
 }
 
 // MARK: - Intents
 
 struct ToggleXDRIntent: SetValueIntent {
-    static let title: LocalizedStringResource = "Toggle XDR Boost"
+    static let title: LocalizedStringResource = "Boost Brightness"
     static let description = IntentDescription("Turn MacBook XDR brightness boost on or off.")
 
     @Parameter(title: "Enabled")
     var value: Bool
 
-    @Parameter(title: "Brightness", default: .normal)
+    @Parameter(title: "Brightness", default: .lastUsed)
     var preset: BoostPreset
 
     init() {}
 
     init(preset: BoostPreset) {
+        self.preset = preset
+    }
+
+    init(value: Bool, preset: BoostPreset = .lastUsed) {
+        self.value = value
         self.preset = preset
     }
 
@@ -135,29 +140,13 @@ struct ToggleXDRIntent: SetValueIntent {
                 XDRIPC.post(XDRIPC.cmdOn(levelCode: code))
                 await waitForState { $0.isActive && $0.levelCode == code }
             } else {
-                let current = XDRIPC.readState()
-                let code = XDRIPC.presetCodes.min {
-                    abs(Int64($0) - Int64(current.levelCode)) < abs(Int64($1) - Int64(current.levelCode))
-                } ?? 200
-                XDRIPC.post(XDRIPC.cmdOn(levelCode: code))
+                XDRIPC.post(XDRIPC.cmdOn)
                 await waitForState { $0.isActive }
             }
         } else {
             XDRIPC.post(XDRIPC.cmdOff)
             await waitForState { !$0.isActive }
         }
-        return .result()
-    }
-}
-
-struct CycleXDRIntent: AppIntent {
-    static let title: LocalizedStringResource = "Cycle XDR Brightness"
-    static let description = IntentDescription("Step through Off, 1.5x, 2.0x, 3.0x, and 4.0x XDR brightness boost.")
-
-    func perform() async throws -> some IntentResult {
-        let before = XDRIPC.readState()
-        XDRIPC.post(XDRIPC.cmdCycle)
-        await waitForState { $0 != before }
         return .result()
     }
 }

@@ -4,10 +4,10 @@ import notify
 enum XDRIPC {
     static let bundleIdentifier = "me.sandydoo.xdr-boost"
     static let toggleControlKind = "me.sandydoo.xdr-boost.control.toggle"
-    static let cycleControlKind = "me.sandydoo.xdr-boost.control.cycle"
     static let sliderWidgetKind = "me.sandydoo.xdr-boost.widget.slider"
 
     static let stateName = "me.sandydoo.xdr-boost.state"
+    static let cmdOn = "me.sandydoo.xdr-boost.cmd.on"
     static let cmdOff = "me.sandydoo.xdr-boost.cmd.off"
     static let cmdToggle = "me.sandydoo.xdr-boost.cmd.toggle"
     static let cmdCycle = "me.sandydoo.xdr-boost.cmd.cycle"

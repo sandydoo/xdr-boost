@@ -5,8 +5,8 @@
 }:
 
 let
-  version = "1.0.0";
-  buildVersion = "1";
+  version = "1.1.0";
+  buildVersion = "2";
   bundleId = "me.sandydoo.xdr-boost";
   widgetBundleId = "${bundleId}.widget";
 in
@@ -78,9 +78,10 @@ swiftPackages.stdenv.mkDerivation {
     app="$out/share/xdr-boost/XDRBoost.app"
     appex="$app/Contents/PlugIns/XDRBoostWidget.appex"
 
-    mkdir -p "$app/Contents/MacOS" "$appex/Contents/MacOS" "$appex/Contents/Resources" "$out/bin"
+    mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" "$appex/Contents/MacOS" "$appex/Contents/Resources" "$out/bin"
 
     install -m755 XDRBoost "$app/Contents/MacOS/XDRBoost"
+    install -m644 Resources/AppIcon.icns "$app/Contents/Resources/AppIcon.icns"
     install -m755 XDRBoostWidget "$appex/Contents/MacOS/XDRBoostWidget"
     cp -R Resources/Metadata.appintents "$appex/Contents/Resources/Metadata.appintents"
 

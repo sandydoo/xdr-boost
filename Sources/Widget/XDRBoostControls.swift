@@ -2,7 +2,7 @@ import AppIntents
 import SwiftUI
 import WidgetKit
 
-// MARK: - Control Center Toggle (Configurable per Brightness Preset)
+// MARK: - Control Center Control (Configurable Brightness Toggle)
 
 struct XDRToggleControlValue: Sendable {
     let isOn: Bool
@@ -14,7 +14,7 @@ struct XDRToggleValueProvider: AppIntentControlValueProvider {
     func previewValue(configuration: XDRToggleConfiguration) -> XDRToggleControlValue {
         XDRToggleControlValue(
             isOn: false,
-            activeLevelLabel: configuration.preset.shortLabel,
+            activeLevelLabel: configuration.preset == .lastUsed ? "2.0x" : configuration.preset.shortLabel,
             preset: configuration.preset
         )
     }
@@ -50,43 +50,7 @@ struct XDRBoostToggleControl: ControlWidget {
             }
             .tint(.yellow)
         }
-        .displayName("XDR Boost Toggle")
-        .description("Toggle XDR brightness boost on or off for a chosen brightness level.")
-    }
-}
-
-// MARK: - Control Center Stepper / Cycle Button
-
-struct XDRCycleValueProvider: ControlValueProvider {
-    var previewValue: XDRIPC.State {
-        XDRIPC.State(isActive: false, levelCode: 200)
-    }
-
-    func currentValue() async throws -> XDRIPC.State {
-        XDRIPC.readState()
-    }
-}
-
-struct XDRBoostCycleControl: ControlWidget {
-    var body: some ControlWidgetConfiguration {
-        StaticControlConfiguration(kind: XDRIPC.cycleControlKind, provider: XDRCycleValueProvider()) { state in
-            ControlWidgetButton(action: CycleXDRIntent()) {
-                Label(
-                    state.isActive ? "XDR \(state.levelLabel)" : "XDR Off",
-                    systemImage: symbolName(for: state)
-                )
-            }
-            .tint(state.isActive ? .yellow : .secondary)
-        }
-        .displayName("XDR Boost Stepper")
-        .description("Cycle XDR brightness through Off, 1.5x, 2.0x, 3.0x, and 4.0x.")
-    }
-
-    private func symbolName(for state: XDRIPC.State) -> String {
-        guard state.isActive else { return "sun.min" }
-        switch state.levelCode {
-        case ..<250: return "sun.max"
-        default: return "sun.max.fill"
-        }
+        .displayName("Boost Brightness")
+        .description("Toggle MacBook XDR brightness boost on or off.")
     }
 }

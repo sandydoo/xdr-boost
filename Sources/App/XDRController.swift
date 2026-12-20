@@ -314,6 +314,9 @@ final class XDRController: NSObject {
     private func setupIPC() {
         notify_register_check(XDRIPC.stateName, &stateNotifyToken)
 
+        registerCommand(XDRIPC.cmdOn) { [weak self] in
+            self?.setActive(true)
+        }
         registerCommand(XDRIPC.cmdOff) { [weak self] in
             self?.setActive(false)
         }

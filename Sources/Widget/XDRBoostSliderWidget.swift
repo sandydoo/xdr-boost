@@ -31,13 +31,77 @@ struct XDRSliderWidgetView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .center, spacing: 6) {
+        Group {
+            if family == .systemSmall {
+                smallToggleView
+            } else {
+                wideSegmentedSliderView
+            }
+        }
+        .containerBackground(.fill.tertiary, for: .widget)
+    }
+
+    // MARK: - Small: Simple On/Off Toggle
+
+    private var smallToggleView: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(alignment: .top) {
+                Button(intent: ToggleXDRIntent(value: !entry.state.isActive, preset: .lastUsed)) {
+                    ZStack {
+                        Circle()
+                            .fill(entry.state.isActive ? Color.yellow : Color.primary.opacity(0.12))
+                            .frame(width: 48, height: 48)
+
+                        Image(systemName: entry.state.isActive ? "sun.max.fill" : "sun.max")
+                            .font(.system(size: 22, weight: .semibold))
+                            .foregroundStyle(entry.state.isActive ? Color.black : Color.secondary)
+                    }
+                }
+                .buttonStyle(.plain)
+
+                Spacer()
+
+                Button(intent: OpenXDRSettingsIntent()) {
+                    Image(systemName: "slider.horizontal.3")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .padding(6)
+                        .background(Circle().fill(Color.primary.opacity(0.08)))
+                }
+                .buttonStyle(.plain)
+            }
+
+            Spacer()
+
+            Button(intent: ToggleXDRIntent(value: !entry.state.isActive, preset: .lastUsed)) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Boost Brightness")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.primary)
+                        .lineLimit(1)
+
+                    Text(entry.state.isActive ? entry.state.levelLabel : "Off")
+                        .font(.caption.weight(.semibold))
+                        .monospacedDigit()
+                        .foregroundStyle(entry.state.isActive ? .yellow : .secondary)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(4)
+    }
+
+    // MARK: - Medium (Wide): Segmented Brightness Slider
+
+    private var wideSegmentedSliderView: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .center, spacing: 8) {
                 Image(systemName: entry.state.isActive ? "sun.max.fill" : "sun.max")
                     .font(.system(size: 16, weight: .semibold))
                     .foregroundStyle(entry.state.isActive ? .yellow : .secondary)
 
-                Text("XDR Boost")
+                Text("Boost Brightness")
                     .font(.headline)
 
                 Spacer()
@@ -51,98 +115,67 @@ struct XDRSliderWidgetView: View {
                     Image(systemName: "slider.horizontal.3")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
+                        .padding(5)
+                        .background(Circle().fill(Color.primary.opacity(0.08)))
                 }
                 .buttonStyle(.plain)
             }
 
-            if family == .systemSmall {
-                smallLayout
-            } else {
-                mediumSegmentedSlider
-            }
-        }
-        .padding(4)
-        .containerBackground(.fill.tertiary, for: .widget)
-    }
-
-    private var mediumSegmentedSlider: some View {
-        VStack(spacing: 8) {
-            HStack(spacing: 4) {
+            // Segmented brightness track styled after macOS slider controls
+            HStack(spacing: 3) {
                 ForEach(SliderLevel.allCases, id: \.self) { level in
                     let isFilled = entry.state.isActive && level != .off && level.stepIndex <= activeLevel.stepIndex
                     let isCurrent = level == activeLevel
 
                     Button(intent: SetXDRLevelIntent(level: level)) {
-                        VStack(spacing: 6) {
-                            RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                .fill(segmentColor(level: level, isFilled: isFilled, isCurrent: isCurrent))
-                                .frame(height: 30)
-                                .overlay {
-                                    if isCurrent {
-                                        RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                            .strokeBorder(Color.white.opacity(0.45), lineWidth: 1)
-                                    }
-                                }
+                        ZStack {
+                            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                .fill(segmentFill(level: level, isFilled: isFilled, isCurrent: isCurrent))
 
                             Text(level.shortLabel)
-                                .font(.caption2.weight(isCurrent ? .bold : .medium))
+                                .font(.caption.weight(isCurrent ? .bold : .semibold))
                                 .monospacedDigit()
-                                .foregroundStyle(isCurrent ? .primary : .secondary)
+                                .foregroundStyle(segmentTextColor(level: level, isFilled: isFilled, isCurrent: isCurrent))
                         }
-                        .frame(maxWidth: .infinity)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
                     }
                     .buttonStyle(.plain)
                 }
             }
+            .frame(height: 44)
+            .padding(4)
+            .background(
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .fill(Color.primary.opacity(0.08))
+            )
         }
+        .padding(4)
     }
 
-    private var smallLayout: some View {
-        VStack(spacing: 6) {
-            HStack(spacing: 4) {
-                ForEach([SliderLevel.subtle, .normal, .bright, .max], id: \.self) { level in
-                    let isFilled = entry.state.isActive && level.stepIndex <= activeLevel.stepIndex
-                    let isCurrent = level == activeLevel
-
-                    Button(intent: SetXDRLevelIntent(level: level)) {
-                        VStack(spacing: 4) {
-                            RoundedRectangle(cornerRadius: 5, style: .continuous)
-                                .fill(segmentColor(level: level, isFilled: isFilled, isCurrent: isCurrent))
-                                .frame(height: 28)
-
-                            Text(level.rawValue)
-                                .font(.system(size: 10, weight: isCurrent ? .bold : .medium))
-                                .monospacedDigit()
-                                .foregroundStyle(isCurrent ? .primary : .secondary)
-                        }
-                        .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-
-            Button(intent: SetXDRLevelIntent(level: entry.state.isActive ? .off : .normal)) {
-                Text(entry.state.isActive ? "Turn Off" : "Boost 2.0x")
-                    .font(.caption.weight(.semibold))
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 5)
-                    .background(
-                        RoundedRectangle(cornerRadius: 7, style: .continuous)
-                            .fill(entry.state.isActive ? Color.primary.opacity(0.1) : Color.yellow.opacity(0.25))
-                    )
-            }
-            .buttonStyle(.plain)
-        }
-    }
-
-    private func segmentColor(level: SliderLevel, isFilled: Bool, isCurrent: Bool) -> Color {
+    private func segmentFill(level: SliderLevel, isFilled: Bool, isCurrent: Bool) -> AnyShapeStyle {
         if level == .off {
-            return isCurrent ? Color.primary.opacity(0.28) : Color.primary.opacity(0.08)
+            return AnyShapeStyle(isCurrent ? Color.primary.opacity(0.22) : Color.clear)
         }
         if isFilled {
-            return Color.yellow.opacity(isCurrent ? 0.95 : 0.65)
+            return AnyShapeStyle(
+                LinearGradient(
+                    colors: [
+                        Color.yellow.opacity(isCurrent ? 0.98 : 0.80),
+                        Color.orange.opacity(isCurrent ? 0.88 : 0.65),
+                    ],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            )
         }
-        return Color.primary.opacity(0.08)
+        return AnyShapeStyle(Color.primary.opacity(0.05))
+    }
+
+    private func segmentTextColor(level: SliderLevel, isFilled: Bool, isCurrent: Bool) -> Color {
+        if isFilled {
+            return Color.black.opacity(isCurrent ? 0.92 : 0.72)
+        }
+        return isCurrent ? .primary : .secondary
     }
 }
 
@@ -151,8 +184,8 @@ struct XDRBoostSliderWidget: Widget {
         StaticConfiguration(kind: XDRIPC.sliderWidgetKind, provider: XDRSliderProvider()) { entry in
             XDRSliderWidgetView(entry: entry)
         }
-        .configurationDisplayName("XDR Brightness Slider")
-        .description("Segmented brightness slider for MacBook XDR displays.")
+        .configurationDisplayName("Boost Brightness")
+        .description("Toggle XDR brightness boost or step through brightness levels.")
         .supportedFamilies([.systemSmall, .systemMedium])
     }
 }

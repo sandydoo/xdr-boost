@@ -4,9 +4,8 @@ Headless macOS XDR brightness booster (up to 1600 nits) with native Control Cent
 
 ## Included Widgets
 
-- **XDR Boost Toggle** (Control Center): On/off toggle configurable per brightness preset (`Last Used`, `1.5x`, `2.0x`, `3.0x`, `4.0x`). Add multiple toggles to have dedicated buttons for different brightness levels.
-- **XDR Boost Stepper** (Control Center): Cycles through `Off → 1.5x → 2.0x → 3.0x → 4.0x → Off`.
-- **XDR Brightness Slider** (Notification Center / Desktop): Interactive segmented brightness slider (`Off | 1.5x | 2.0x | 3.0x | 4.0x`) in small and medium sizes.
+- **Boost Brightness** (Control Center): On/off toggle configurable per brightness preset (`Last Used`, `1.5x`, `2.0x`, `3.0x`, `4.0x`). Add multiple controls to have dedicated toggles for different brightness levels.
+- **Boost Brightness** (Notification Center / Desktop): Small size acts as an on/off toggle; wide (medium) size shows an interactive segmented brightness bar (`Off | 1.5x | 2.0x | 3.0x | 4.0x`).
 
 ## Nix / nix-darwin
 

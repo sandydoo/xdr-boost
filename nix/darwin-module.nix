@@ -32,9 +32,11 @@ in
       default = null;
       example = "Apple Development: Jane Doe (XXXXXXXXXX)";
       description = ''
-        Code signing identity (SHA-1 hash or name) from the primary user's
-        keychain used to sign XDRBoost.app and its WidgetKit extension. When
-        null, selects the first valid "Apple Development" identity automatically.
+        Code signing identity (SHA-1 hash, common name, or substring) from the
+        primary user's keychain used to sign XDRBoost.app and its WidgetKit
+        extension. Resolved against valid code-signing identities so expired
+        duplicates are ignored. When null, selects the first valid
+        "Apple Development" identity automatically.
       '';
     };
   };
@@ -79,7 +81,13 @@ in
 
         ${
           if cfg.signingIdentity != null then
-            "identity=${lib.escapeShellArg cfg.signingIdentity}"
+            ''
+              wanted=${lib.escapeShellArg cfg.signingIdentity}
+              identity=$(
+                as_user /usr/bin/security find-identity -v -p codesigning 2>/dev/null \
+                  | /usr/bin/awk -v q="$wanted" 'index($0, q) > 0 && /^[[:space:]]*[0-9]+\)/ { print $2; exit }'
+              )
+            ''
           else
             ''
               identity=$(
