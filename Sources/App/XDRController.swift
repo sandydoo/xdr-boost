@@ -1,3 +1,9 @@
+// Ported in part from levelsio/xdr-boost (MIT License, Copyright (c) 2026
+// Pieter Levels, https://github.com/levelsio/xdr-boost): the Metal overlay
+// (multiply compositing / EDR), global hotkey, sleep/wake watchdog, and
+// screenshot-suppression logic. The MIT notice is preserved in LICENSE.
+// The surrounding controller, IPC, widget, and settings code is original.
+
 import Carbon.HIToolbox
 import Cocoa
 import MetalKit

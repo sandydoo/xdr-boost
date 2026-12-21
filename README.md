@@ -50,3 +50,18 @@ xdr-boost --toggle
 xdr-boost --cycle
 xdr-boost --settings
 ```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+## Attribution
+
+The core XDR overlay technique and several behaviours in
+`Sources/App/XDRController.swift` (the Metal `multiply`-compositing overlay,
+the `Ctrl+Option+Cmd+V` hotkey, the 3-second sleep/wake watchdog, and
+screenshot suppression) are adapted from
+[levelsio/xdr-boost](https://github.com/levelsio/xdr-boost) by Pieter Levels,
+licensed under the MIT License. The Control Center / widget UI, the notifyd
+IPC (`Sources/Shared/XDRIPC.swift`), the SwiftUI settings window, and the Nix
+packaging are original to this project.
